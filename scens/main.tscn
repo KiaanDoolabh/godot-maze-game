@@ -1,0 +1,57 @@
+[gd_scene format=3 uid="uid://tev5hry2mpph"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_7dm0k"]
+size = Vector2(1152, 20)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_qcawh"]
+size = Vector2(20, 648)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_0xm2m"]
+size = Vector2(20, 648)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ig7tw"]
+size = Vector2(1152, 20)
+
+[node name="Main" type="Node2D" unique_id=1818027633]
+
+[node name="Perimeter" type="StaticBody2D" parent="." unique_id=910517275]
+
+[node name="TopWall" type="CollisionShape2D" parent="Perimeter" unique_id=1166420485]
+position = Vector2(576, 10)
+shape = SubResource("RectangleShape2D_7dm0k")
+
+[node name="LeftWall" type="CollisionShape2D" parent="Perimeter" unique_id=793609542]
+position = Vector2(10, 324)
+shape = SubResource("RectangleShape2D_qcawh")
+
+[node name="RigthWall" type="CollisionShape2D" parent="Perimeter" unique_id=920284979]
+position = Vector2(1142, 324)
+shape = SubResource("RectangleShape2D_0xm2m")
+
+[node name="BottomWall" type="CollisionShape2D" parent="Perimeter" unique_id=395762403]
+position = Vector2(576, 638)
+shape = SubResource("RectangleShape2D_ig7tw")
+
+[node name="WallVisual" type="Node2D" parent="." unique_id=1632880823]
+
+[node name="VisTop" type="ColorRect" parent="WallVisual" unique_id=1852356685]
+offset_right = 1152.0
+offset_bottom = 20.0
+color = Color(0.9882353, 0.83137256, 0.88235295, 1)
+
+[node name="VisBottom" type="ColorRect" parent="WallVisual" unique_id=840952312]
+offset_top = 628.0
+offset_right = 1152.0
+offset_bottom = 648.0
+color = Color(0.9882353, 0.83137256, 0.88235295, 1)
+
+[node name="VisLeft" type="ColorRect" parent="WallVisual" unique_id=227871797]
+offset_right = 20.0
+offset_bottom = 648.0
+color = Color(0.9882353, 0.83137256, 0.88235295, 1)
+
+[node name="VisRight" type="ColorRect" parent="WallVisual" unique_id=1882559997]
+offset_left = 1132.0
+offset_right = 1152.0
+offset_bottom = 648.0
+color = Color(0.9882353, 0.83137256, 0.88235295, 1)
