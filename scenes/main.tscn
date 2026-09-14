@@ -1,5 +1,7 @@
 [gd_scene format=3 uid="uid://tev5hry2mpph"]
 
+[ext_resource type="PackedScene" uid="uid://chwntckfs0mcl" path="res://scenes/player.tscn" id="1_o5qli"]
+
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_7dm0k"]
 size = Vector2(1152, 20)
 
@@ -55,3 +57,6 @@ offset_left = 1132.0
 offset_right = 1152.0
 offset_bottom = 648.0
 color = Color(0.9882353, 0.83137256, 0.88235295, 1)
+
+[node name="Player" parent="." unique_id=176705320 instance=ExtResource("1_o5qli")]
+position = Vector2(200, 200)
