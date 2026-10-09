@@ -3,6 +3,8 @@
 [ext_resource type="PackedScene" uid="uid://chwntckfs0mcl" path="res://scenes/player.tscn" id="1_o5qli"]
 [ext_resource type="Script" uid="uid://bda4tmv3thowb" path="res://scripts/maze_generator.gd" id="2_0wfyh"]
 [ext_resource type="PackedScene" uid="uid://crui1ybwfcmp2" path="res://scenes/patrol_enemy.tscn" id="3_sugp2"]
+[ext_resource type="Script" path="res://scripts/collectible_manager.gd" id="4_cmgr"]
+[ext_resource type="PackedScene" path="res://scenes/collectible.tscn" id="5_coll"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_7dm0k"]
 size = Vector2(1152, 20)
@@ -70,3 +72,21 @@ position = Vector2(200, 200)
 [node name="MazeGenerator" type="Node2D" parent="." unique_id=533130225]
 script = ExtResource("2_0wfyh")
 patrol_scene = ExtResource("3_sugp2")
+
+[node name="CollectibleManager" type="Node2D" parent="."]
+script = ExtResource("4_cmgr")
+collectible_scene = ExtResource("5_coll")
+maze_generator_path = NodePath("../MazeGenerator")
+counter_label_path = NodePath("../HUD/CountLabel")
+
+[node name="HUD" type="CanvasLayer" parent="."]
+
+[node name="CountLabel" type="Label" parent="HUD"]
+anchors_preset = 10
+anchor_right = 1.0
+offset_bottom = 20.0
+grow_horizontal = 2
+theme_override_font_sizes/font_size = 14
+text = "Collectibles: 0 / 0"
+horizontal_alignment = 1
+vertical_alignment = 1
