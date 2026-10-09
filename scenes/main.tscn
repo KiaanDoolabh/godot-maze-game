@@ -42,23 +42,27 @@ shape = SubResource("RectangleShape2D_ig7tw")
 offset_right = 1152.0
 offset_bottom = 20.0
 color = Color(0, 0.07450981, 0.47843137, 1)
+metadata/_edit_use_anchors_ = true
 
 [node name="VisBottom" type="ColorRect" parent="WallVisual" unique_id=840952312]
 offset_top = 628.0
 offset_right = 1152.0
 offset_bottom = 648.0
 color = Color(0, 0.07450981, 0.47843137, 1)
+metadata/_edit_use_anchors_ = true
 
 [node name="VisLeft" type="ColorRect" parent="WallVisual" unique_id=227871797]
 offset_right = 20.0
 offset_bottom = 648.0
 color = Color(0, 0.07450981, 0.47843137, 1)
+metadata/_edit_use_anchors_ = true
 
 [node name="VisRight" type="ColorRect" parent="WallVisual" unique_id=1882559997]
 offset_left = 1132.0
 offset_right = 1152.0
 offset_bottom = 648.0
 color = Color(0, 0.07450981, 0.47843137, 1)
+metadata/_edit_use_anchors_ = true
 
 [node name="Player" parent="." unique_id=176705320 instance=ExtResource("1_o5qli")]
 position = Vector2(200, 200)
