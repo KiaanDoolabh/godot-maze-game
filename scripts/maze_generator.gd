@@ -7,7 +7,7 @@ extends Node2D
 
 @export var columns = 14
 @export var rows = 8
-
+var exit_scene = preload("res://scenes/exit.tscn")
 @export var wall_thickness = 18.0
 
 @export var maze_left = 20.0
@@ -70,20 +70,17 @@ func _ready():
 
 	generate_maze()
 
-	# Find the required route before
-	# choosing any nook locations.
 	solution_path = find_solution_path()
 
 	choose_nook_walls()
 
 	build_walls()
-	
-	create_exit_marker()
 
 	position_player()
 
-	spawn_patrols()
+	spawn_exit()
 
+	spawn_patrols()
 
 # -----------------------------------
 # CREATE GRID
@@ -168,6 +165,7 @@ func create_exit_marker():
 	exit_marker.name = "ExitMarker"
 
 	add_child(exit_marker)
+	
 	
 func generate_maze():
 
@@ -261,6 +259,20 @@ func get_unvisited_neighbors(cell):
 
 	return neighbors
 
+func spawn_exit():
+
+	if exit_scene == null:
+
+		print("Exit scene has not been assigned.")
+
+		return
+
+
+	var exit_instance = exit_scene.instantiate()
+
+	add_child(exit_instance)
+
+	exit_instance.global_position = get_exit_position()
 
 # -----------------------------------
 # REMOVE WALL
