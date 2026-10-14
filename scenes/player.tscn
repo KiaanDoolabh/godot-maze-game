@@ -3,6 +3,7 @@
 [ext_resource type="Texture2D" uid="uid://benu15sqeruer" path="res://assets/player/Soldier_Idle.png" id="1_3vyb7"]
 [ext_resource type="Script" uid="uid://ctgeky0cndtu7" path="res://scripts/player.gd" id="1_g2els"]
 [ext_resource type="Texture2D" uid="uid://byidf7a6b5wcu" path="res://assets/player/Soldier_Walk.png" id="3_qhqgy"]
+[ext_resource type="AudioStream" uid="uid://c1c61y75m5ex7" path="res://assets/sfx/footstep.wav" id="4_dqkch"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_g2els"]
 atlas = ExtResource("1_3vyb7")
@@ -130,3 +131,6 @@ frame_progress = 0.34440166
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=814261962]
 position = Vector2(0, 2)
 shape = SubResource("RectangleShape2D_qcawh")
+
+[node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="." unique_id=1625015320]
+stream = ExtResource("4_dqkch")
