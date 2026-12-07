@@ -1,4 +1,5 @@
 extends CharacterBody2D
+@onready var splat_player: AudioStreamPlayer2D = $AudioStreamPlayer2D
 
 
 @export var speed = 90.0
@@ -291,6 +292,9 @@ func attack_player(player):
 	):
 
 		player.respawn()
+	
+	splat_player.play()
+
 
 
 	attack_cooldown.start()

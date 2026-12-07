@@ -1,5 +1,7 @@
 extends Area2D
 
+@onready var coin_player: AudioStreamPlayer2D = $AudioStreamPlayer2D
+
 
 # Sent when the Player picks this up.
 signal collected(collectible)
@@ -240,6 +242,9 @@ func _on_body_entered(body):
 
 
 	is_collected = true
+	
+
+	coin_player.play()
 
 
 	# Stop checking for the Player.
@@ -273,5 +278,12 @@ func _on_body_entered(body):
 	)
 
 	tween.chain().tween_callback(
-		queue_free
-	)
+	func():
+		if coin_player.playing:
+			coin_player.finished.connect(
+				queue_free,
+				CONNECT_ONE_SHOT
+			)
+		else:
+			queue_free.call()
+)
